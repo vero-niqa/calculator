@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <title>Premium Scientific Calculator</title>
+  
+  <style>
+    body {
+      font-family: 'Outfit', sans-serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    .scrollbar-none::-webkit-scrollbar {
+      display: none;
+    }
+    /* Hide scrollbar for IE, Edge and Firefox */
+    .scrollbar-none {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+    }
+    /* Key press active visual state for keyboard interactions */
+    .btn-active {
+      transform: scale(0.95) !important;
+      filter: brightness(1.3) !important;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.15) !important;
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-slate-950 via-slate-900 to-zinc-950 flex justify-center items-center min-h-screen text-white select-none transition-colors duration-500 overflow-hidden">
+
+  <!-- Decorative Glow Blobs -->
+  <div class="absolute w-96 h-96 bg-indigo-500/10 rounded-full blur-[100px] -top-10 -left-10 pointer-events-none"></div>
+  <div class="absolute w-96 h-96 bg-emerald-500/10 rounded-full blur-[100px] -bottom-10 -right-10 pointer-events-none"></div>
+
+  <!-- Calculator Container -->
+  <div class="bg-slate-900/70 backdrop-blur-xl border border-slate-800 p-6 rounded-3xl w-[32rem] shadow-[0_20px_50px_rgba(0,0,0,0.6)] relative z-10 transition-all duration-300 hover:border-slate-700/50">
+    
+    <!-- Header Controls -->
+    <div class="absolute top-4 left-6 flex items-center space-x-2 text-xs text-slate-500">
+      <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span class="font-medium tracking-wide">SCIENTIFIC CALCULATOR</span>
+    </div>
+    
+    <div class="absolute top-3 right-6 flex items-center">
+      <button id="sound-toggle" class="text-slate-500 hover:text-white transition-colors duration-150 p-1 cursor-pointer focus:outline-none" title="Toggle Sound Feedback">
+        <!-- Sound On SVG -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sound-on" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+        </svg>
+        <!-- Sound Off SVG (Hidden by default) -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sound-off hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zm11.314-7.071l4.243 4.243m0-4.243l-4.243 4.243" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Layout Spacing Offset -->
+    <div class="h-6"></div>
+
+    <!-- Screen -->
+    <div id="calculator-screen" class="bg-slate-950/60 border border-slate-950 p-4 rounded-2xl mb-5 flex flex-col justify-end min-h-[5.5rem] shadow-inner font-mono relative overflow-hidden">
+      <!-- Glow background inside screen -->
+      <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-transparent pointer-events-none"></div>
+      
+      <!-- RAD/DEG Mode Badge -->
+      <div id="screen-mode" class="absolute top-2 left-3 text-[10px] font-bold tracking-widest text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">RAD</div>
+
+      <!-- Current expression display -->
+      <div id="screen-expression" class="text-slate-500 text-right text-xs font-light min-h-[1rem] tracking-wide overflow-x-auto whitespace-nowrap scrollbar-none mb-1 z-10"></div>
+      
+      <!-- Main input / result display -->
+      <div id="screen-input" class="text-white text-right text-3xl font-semibold tracking-wide overflow-x-auto whitespace-nowrap scrollbar-none z-10 transition-all duration-100">0</div>
+    </div>
+
+    <!-- Buttons Grid -->
+    <div class="grid grid-cols-6 gap-3 select-none">
+
+      <!-- Row 1 -->
+      <button class="btn bg-indigo-950/30 hover:bg-indigo-950/50 active:scale-95 text-indigo-400 border border-indigo-900/30 transition-all duration-100 font-semibold p-3.5 rounded-xl text-[10px] cursor-pointer focus:outline-none flex items-center justify-center">deg/rad</button>
+      <button class="btn bg-indigo-950/30 hover:bg-indigo-950/50 active:scale-95 text-indigo-400 border border-indigo-900/30 transition-all duration-100 font-semibold p-3.5 rounded-xl text-sm cursor-pointer focus:outline-none flex items-center justify-center">!</button>
+      <button class="btn bg-slate-800/40 hover:bg-slate-700/40 active:scale-95 text-slate-300 border border-slate-800/40 transition-all duration-100 font-medium p-3.5 rounded-xl text-base cursor-pointer focus:outline-none flex items-center justify-center">(</button>
+      <button class="btn bg-slate-800/40 hover:bg-slate-700/40 active:scale-95 text-slate-300 border border-slate-800/40 transition-all duration-100 font-medium p-3.5 rounded-xl text-base cursor-pointer focus:outline-none flex items-center justify-center">)</button>
+      <button class="btn bg-rose-500/10 hover:bg-rose-500/20 active:scale-95 text-rose-400 border border-rose-500/20 transition-all duration-100 font-semibold p-3.5 rounded-xl text-base cursor-pointer focus:outline-none flex items-center justify-center">C</button>
+      <button class="btn bg-rose-500/10 hover:bg-rose-500/20 active:scale-95 text-rose-400 border border-rose-500/20 transition-all duration-100 font-semibold p-3.5 rounded-xl text-base cursor-pointer focus:outline-none flex items-center justify-center">⌫</button>
+
+      <!-- Row 2 -->
+      <button class="btn bg-indigo-950/30 hover:bg-indigo-950/50 active:scale-95 text-indigo-400 border border-indigo-900/30 transition-all duration-100 font-semibold p-3.5 rounded-xl text-sm cursor-pointer focus:outline-none flex items-center justify-center">sin</button>
+      <button class="btn bg-slate-800/40 hover:bg-slate-700/40 active:scale-95 text-slate-300 border border-slate-800/40 transition-all duration-100 font-medium p-3.5 rounded-xl text-sm cursor-pointer focus:outline-none flex items-center justify-center">π</button>
+      <button class="btn bg-slate-800/40 hover:bg-slate-700/40 active:scale-95 text-slate-200 border border-slate-800/40 transition-all duration-100 font-medium p-3.5 rounded-xl text-lg cursor-pointer focus:outline-none flex items-center justify-center">7</button>
+      <button class="btn bg-slate-800/40 hover:bg-slate-700/40 active:scale-95 text-slate-200 border border-slate-800/40 transition-all duration-100 font-medium p-3.5 rounded-xl text-lg cursor-pointer focus:outline-none flex items-center justify-center">8</button>
+      <button class="btn bg-slate-800/40 hover:bg-slate-700/40 active:scale-95 text-slate-200 border border-slate-800/40 transition-all duration-100 font-medium p-3.5 rounded-xl text-lg cursor-pointer focus:outline-none flex items-center justify-center">9</button>
+      <button class="btn bg-slate-800/60 hover:bg-slate-700/60 active:scale-95 text-amber-500 border border-slate-750/30 transition-all duration-100 font-semibold p-3.5 rounded-xl text-lg cursor-pointer focus:outline-none flex items-center justify-center">/</button>
+
+      <!-- Row 3 -->
+      <button class="btn bg-indigo-950/30 hover:bg-indigo-950/50 active:scale-95 text-indigo-400 border border-indigo-900/30 transition-all duration-100 font-semibold p-3.5 rounded-xl text-sm cursor-pointer focus:outline-none flex items-center justify-center">cos</button>
+      <button class="btn bg-slate-800/40 hover:bg-slate-700/40 active:scale-95 text-slate-300 border border-slate-800/40 transition-all duration-100 font-medium p-3.5 rounded-xl text-sm cursor-pointer focus:outline-none flex items-center justify-center">e</button>
+      <button class="btn bg-slate-800/40 hover:bg-slate-700/40 active:scale-95 text-slate-200 border border-slate-800/40 transition-all duration-100 font-medium p-3.5 rounded-xl text-lg cursor-pointer focus:outline-none flex items-center justify-center">4</button>
+      <button class="btn bg-slate-800/40 hover:bg-slate-700/40 active:scale-95 text-slate-200 border border-slate-800/40 transition-all duration-100 font-medium p-3.5 rounded-xl text-lg cursor-pointer focus:outline-none flex items-center justify-center">5</button>
+      <button class="btn bg-slate-800/40 hover:bg-slate-700/40 active:scale-95 text-slate-200 border border-slate-800/40 transition-all duration-100 font-medium p-3.5 rounded-xl text-lg cursor-pointer focus:outline-none flex items-center justify-center">6</button>
+      <button class="btn bg-slate-800/60 hover:bg-slate-700/60 active:scale-95 text-amber-500 border border-slate-750/30 transition-all duration-100 font-semibold p-3.5 rounded-xl text-lg cursor-pointer focus:outline-none flex items-center justify-center">*</button>
+
+      <!-- Row 4 -->
+      <button class="btn bg-indigo-950/30 hover:bg-indigo-950/50 active:scale-95 text-indigo-400 border border-indigo-900/30 transition-all duration-100 font-semibold p-3.5 rounded-xl text-sm cursor-pointer focus:outline-none flex items-center justify-center">tan</button>
+      <button class="btn bg-indigo-950/30 hover:bg-indigo-950/50 active:scale-95 text-indigo-400 border border-indigo-900/30 transition-all duration-100 font-semibold p-3.5 rounded-xl text-sm cursor-pointer focus:outline-none flex items-center justify-center">√</button>
+      <button class="btn bg-slate-800/40 hover:bg-slate-700/40 active:scale-95 text-slate-200 border border-slate-800/40 transition-all duration-100 font-medium p-3.5 rounded-xl text-lg cursor-pointer focus:outline-none flex items-center justify-center">1</button>
+      <button class="btn bg-slate-800/40 hover:bg-slate-700/40 active:scale-95 text-slate-200 border border-slate-800/40 transition-all duration-100 font-medium p-3.5 rounded-xl text-lg cursor-pointer focus:outline-none flex items-center justify-center">2</button>
+      <button class="btn bg-slate-800/40 hover:bg-slate-700/40 active:scale-95 text-slate-200 border border-slate-800/40 transition-all duration-100 font-medium p-3.5 rounded-xl text-lg cursor-pointer focus:outline-none flex items-center justify-center">3</button>
+      <button class="btn bg-slate-800/60 hover:bg-slate-700/60 active:scale-95 text-amber-500 border border-slate-750/30 transition-all duration-100 font-semibold p-3.5 rounded-xl text-lg cursor-pointer focus:outline-none flex items-center justify-center">-</button>
+
+      <!-- Row 5 -->
+      <button class="btn bg-indigo-950/30 hover:bg-indigo-950/50 active:scale-95 text-indigo-400 border border-indigo-900/30 transition-all duration-100 font-semibold p-3.5 rounded-xl text-sm cursor-pointer focus:outline-none flex items-center justify-center">ln</button>
+      <button class="btn bg-indigo-950/30 hover:bg-indigo-950/50 active:scale-95 text-indigo-400 border border-indigo-900/30 transition-all duration-100 font-semibold p-3.5 rounded-xl text-sm cursor-pointer focus:outline-none flex items-center justify-center">log</button>
+      <button class="btn bg-indigo-950/30 hover:bg-indigo-950/50 active:scale-95 text-indigo-400 border border-indigo-900/30 transition-all duration-100 font-semibold p-3.5 rounded-xl text-sm cursor-pointer focus:outline-none flex items-center justify-center">^</button>
+      <button class="btn bg-slate-800/40 hover:bg-slate-700/40 active:scale-95 text-slate-200 border border-slate-800/40 transition-all duration-100 font-medium p-3.5 rounded-xl text-lg cursor-pointer focus:outline-none flex items-center justify-center">0</button>
+      <button class="btn bg-slate-800/40 hover:bg-slate-700/40 active:scale-95 text-slate-200 border border-slate-800/40 transition-all duration-100 font-medium p-3.5 rounded-xl text-lg cursor-pointer focus:outline-none flex items-center justify-center">.</button>
+      <button class="btn bg-slate-800/60 hover:bg-slate-700/60 active:scale-95 text-amber-500 border border-slate-750/30 transition-all duration-100 font-semibold p-3.5 rounded-xl text-lg cursor-pointer focus:outline-none flex items-center justify-center">+</button>
+
+      <!-- Row 6 -->
+      <button class="btn bg-indigo-950/30 hover:bg-indigo-950/50 active:scale-95 text-indigo-400 border border-indigo-900/30 transition-all duration-100 font-semibold p-3.5 rounded-xl text-sm cursor-pointer focus:outline-none flex items-center justify-center">asin</button>
+      <button class="btn bg-indigo-950/30 hover:bg-indigo-950/50 active:scale-95 text-indigo-400 border border-indigo-900/30 transition-all duration-100 font-semibold p-3.5 rounded-xl text-sm cursor-pointer focus:outline-none flex items-center justify-center">acos</button>
+      <button class="btn bg-indigo-950/30 hover:bg-indigo-950/50 active:scale-95 text-indigo-400 border border-indigo-900/30 transition-all duration-100 font-semibold p-3.5 rounded-xl text-sm cursor-pointer focus:outline-none flex items-center justify-center">atan</button>
+      <!-- Equals spans 3 columns -->
+      <button class="btn bg-gradient-to-br from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 active:scale-95 text-white shadow-lg shadow-emerald-500/20 border border-emerald-400/30 transition-all duration-100 font-bold p-3.5 rounded-xl text-xl col-span-3 cursor-pointer focus:outline-none flex items-center justify-center">=</button>
+
+    </div>
+
+  </div>
+
+  <script src="calculator.js"></script>
+</body>
+</html>
